@@ -1,0 +1,13 @@
+{
+  "defender": {"AMServiceEnabled": true, "AntivirusEnabled": true, "RealTimeProtectionEnabled": true, "AntivirusSignatureAge": 0, "IsTamperProtected": true},
+  "firewall": [{"Name": "Domain", "Enabled": true, "DefaultInboundAction": 4}, {"Name": "Private", "Enabled": true, "DefaultInboundAction": 4}, {"Name": "Public", "Enabled": true, "DefaultInboundAction": 4}],
+  "os": {"Caption": "Microsoft Windows 11 Home", "Version": "10.0.26100", "BuildNumber": "26100", "LastBootDays": 2},
+  "hotfix": {"HotFixID": "KB5050000", "DaysAgo": 9},
+  "ports": null,
+  "startup": [{"Name": "OneDrive", "Command": "OneDrive.exe /background", "Location": "HKU\\...\\Run", "User": "PC\\hari"}],
+  "uac": {"EnableLUA": 1, "ConsentPromptBehaviorAdmin": 5},
+  "rdp": {"fDenyTSConnections": 1},
+  "smb1": {"EnableSMB1Protocol": false},
+  "bitlocker": {"MountPoint": "C:", "ProtectionStatus": 1, "VolumeStatus": 1},
+  "guest": {"Name": "Guest", "Enabled": false}
+}

@@ -1,0 +1,13 @@
+{
+  "defender": {"AntivirusEnabled": true, "RealTimeProtectionEnabled": false, "AntivirusSignatureAge": 40},
+  "firewall": [{"Name": "Domain", "Enabled": true}, {"Name": "Private", "Enabled": true}, {"Name": "Public", "Enabled": false}],
+  "os": {"Caption": "Microsoft Windows 10 Pro", "BuildNumber": "19045", "LastBootDays": 31},
+  "hotfix": {"HotFixID": "KB5030000", "DaysAgo": 120},
+  "ports": [{"LocalAddress": "0.0.0.0", "LocalPort": 445, "Process": "System"}, {"LocalAddress": "0.0.0.0", "LocalPort": 3389, "Process": "svchost"}, {"LocalAddress": "0.0.0.0", "LocalPort": 8080, "Process": "node"}],
+  "startup": [],
+  "uac": {"EnableLUA": 0, "ConsentPromptBehaviorAdmin": 0},
+  "rdp": {"fDenyTSConnections": 0},
+  "smb1": {"EnableSMB1Protocol": true},
+  "bitlocker": {"error": "Access denied"},
+  "guest": {"Name": "Guest", "Enabled": true}
+}

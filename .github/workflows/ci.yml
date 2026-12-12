@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  real-windows-run:
+    # Runs the real checkup on a GitHub Windows machine (read-only) and keeps the report.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Run the checkup
+        shell: pwsh
+        run: |
+          python -m wsc --html report.html --md report.md
+          # exit 1 only means "something to fix first" on the runner; the run itself worked
+          if ($LASTEXITCODE -gt 1) { exit $LASTEXITCODE } else { exit 0 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-report
+          path: |
+            report.html
+            report.md
